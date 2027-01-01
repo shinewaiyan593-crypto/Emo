@@ -26,6 +26,7 @@ ASR:
     base_url: https://api.groq.com/openai/v1
     model_name: whisper-large-v3-turbo
     language: my
+    output_dir: tmp/
 
 LLM:
   OpenAILLM:
@@ -38,6 +39,7 @@ TTS:
   EdgeTTS:
     type: edge
     voice: my-MM-NilarNeural
+    output_dir: tmp/
 
 VAD:
   SileroVAD:
