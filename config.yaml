@@ -1,0 +1,47 @@
+﻿server:
+  ip: 0.0.0.0
+  port: 8000
+  http_port: 8003
+  websocket: wss://emo-5tng.onrender.com/xiaozhi/v1/
+  vision_explain: https://emo-5tng.onrender.com/mcp/vision/explain
+
+log:
+  log_format: "<green>{time:YYMMDD HH:mm:ss}</green>[{version}_{selected_module}][<light-blue>{extra[tag]}</light-blue>]-<level>{level}</level>-<light-green>{message}</light-green>"
+  log_format_file: "{time:YYYY-MM-DD HH:mm:ss} - {version}_{selected_module} - {name} - {level} - {extra[tag]} - {message}"
+  log_level: INFO
+  log_dir: tmp
+  log_file: server.log
+  data_dir: data
+
+selected_module:
+  ASR: OpenAIASR
+  LLM: OpenAILLM
+  TTS: EdgeTTS
+  VAD: SileroVAD
+
+ASR:
+  OpenAIASR:
+    type: openai
+    api_key: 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
+    base_url: https://api.groq.com/openai/v1
+    model_name: whisper-large-v3-turbo
+    language: my
+
+LLM:
+  OpenAILLM:
+    type: openai
+    api_key: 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
+    base_url: https://api.groq.com/openai/v1
+    model_name: llama-3.3-70b-versatile
+
+TTS:
+  EdgeTTS:
+    type: edge
+    voice: my-MM-NilarNeural
+
+VAD:
+  SileroVAD:
+    type: silero
+    threshold: 0.5
+    model_dir: models/snakers4_silero-vad
+    min_silence_duration_ms: 700
